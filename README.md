@@ -558,7 +558,7 @@ Los 15 modos están disponibles en la versión web:
 - **Fase 2:** Líneas musicales, Puntos de la mano, Figuras, Piano y batería, Burbujas y Piedra, papel o tijera.
 - **Fase 3:** Caras y filtros, Fondo mágico, Recortar objetos, Efectos de cámara, Instrumentos con teclas y pedal (piano con el teclado del PC, batería con el cuerpo y pedal) y Hoja de vida.
 
-La hoja de vida web muestra `web/public/hoja_de_vida.pdf`, un ejemplo con datos ficticios generado por `web/scripts/crear_hoja_ejemplo.py`. Para mostrar otra hoja de vida, reemplaza ese archivo por un PDF con el mismo diseño (barras de título azules). Todo lo que esté en `web/public/` queda publicado en internet, así que revisa antes que no tenga datos que no quieras compartir.
+La hoja de vida web muestra `web/public/hoja_de_vida.pdf`. Para mostrar otra hoja de vida, reemplaza ese archivo por un PDF con el mismo diseño (barras de título azules). `web/scripts/crear_hoja_ejemplo.py` genera un PDF de ejemplo con datos ficticios para pruebas. Todo lo que esté en `web/public/` queda publicado en internet, así que revisa antes que no tenga datos que no quieras compartir.
 
 ### Ejecutar en desarrollo
 
@@ -608,7 +608,7 @@ La cámara, MediaPipe, los dibujos y los juegos se procesan dentro del navegador
 - Fondo mágico usa el separador de personas de MediaPipe, así que solo el efecto Invisible necesita capturar el fondo vacío.
 - Recortar objetos dibuja un lazo libre con el pellizco y recorta con esa forma en lugar de GrabCut.
 - Efectos de cámara se dibuja con WebGL 2 en lugar de OpenCV.
-- La hoja de vida usa PDF.js y un PDF público de ejemplo. El documento privado de la aplicación de escritorio no se copia a la web.
+- La hoja de vida usa PDF.js y lee el PDF publicado en `web/public/hoja_de_vida.pdf`.
 
 Más información técnica en [`web/README.md`](web/README.md).
 

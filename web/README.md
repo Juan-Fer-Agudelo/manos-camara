@@ -57,7 +57,7 @@ La Fase 3 completa los 15 modos:
 - Recortar objetos.
 - Efectos de cámara.
 - Instrumentos con teclas y pedal.
-- Hoja de vida, con un PDF de ejemplo con datos ficticios en `public/hoja_de_vida.pdf`, generado por `scripts/crear_hoja_ejemplo.py`.
+- Hoja de vida, que muestra `public/hoja_de_vida.pdf`. `scripts/crear_hoja_ejemplo.py` genera un PDF de ejemplo con datos ficticios para pruebas.
 
 ## Modelos
 

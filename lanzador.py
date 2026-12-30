@@ -50,6 +50,12 @@ MODOS = [
     ("Instrumentos con teclas y pedal",
      "Batería con el cuerpo: manos en los muslos, pies\ny pedal USB. Piano de 3 octavas con el teclado.",
      "instrumentos_pedal.py", "#5e35b1"),
+    ("Hoja de vida",
+     "Deja el dedo sobre la carpeta Documentos para abrirla.\nCambia de página y lee con la lupa.",
+     "hoja_de_vida.py", "#1f3992"),
+    ("Triki (tic tac toe)",
+     "Pellizca una casilla para marcarla. Contra la PC\n(fácil o imposible) o 2 jugadores, con marcador.",
+     "triki.py", "#c2185b"),
 ]
 
 FONDO, TARJETA, TEXTO, GRIS = "#16161d", "#22222c", "#f2f2f5", "#9a9aa8"

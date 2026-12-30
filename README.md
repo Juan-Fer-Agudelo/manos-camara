@@ -1,6 +1,6 @@
 # Manos y cámara
 
-Colección de 13 modos interactivos que usan la cámara web para seguir tus manos y tu cuerpo: dibujar en el aire, tocar instrumentos, jugar y aplicar filtros. Está hecha en Python con MediaPipe, OpenCV, pygame y Pillow, y se abre desde una ventana lanzadora.
+Colección de 15 modos interactivos que usan la cámara web para seguir tus manos y tu cuerpo: dibujar en el aire, tocar instrumentos, jugar y aplicar filtros. Está hecha en Python con MediaPipe, OpenCV, pygame y Pillow, y se abre desde una ventana lanzadora.
 
 <!-- captura: docs/lanzador.png -->
 
@@ -13,6 +13,7 @@ Colección de 13 modos interactivos que usan la cámara web para seguir tus mano
 - [Los modos](#los-modos)
 - [Estructura del proyecto](#estructura-del-proyecto)
 - [Problemas comunes](#problemas-comunes)
+- [Versión web](#versión-web)
 - [Licencia](#licencia)
 
 ## Requisitos
@@ -31,9 +32,10 @@ Las librerías que usa el código son:
 | pygame | Reproducir los sonidos y leer pedales MIDI |
 | NumPy | Cálculos y síntesis de sonido (no hay archivos de audio: todo se genera) |
 | Pillow | Texto con tildes y ñ sobre la imagen |
+| PyMuPDF | Mostrar el PDF en el modo "Hoja de vida" y leer sus secciones y enlaces |
 | tkinter | Ventana lanzadora (viene con Python) |
 
-`requirements.txt` solo lista `mediapipe` y `pygame`. OpenCV, NumPy y Pillow se instalan como dependencias de MediaPipe.
+`requirements.txt` lista `mediapipe`, `pygame` y `pymupdf`. OpenCV, NumPy y Pillow se instalan como dependencias de MediaPipe.
 
 ## Instalación y uso
 
@@ -447,6 +449,46 @@ Detalles:
 - Si pisas el pedal USB y la cámara ve bajar el pie derecho casi al mismo tiempo, el bombo suena una sola vez.
 - Los muslos se marcan en pantalla con una barra que se ilumina al golpearlos.
 
+### 14. Hoja de vida
+
+<!-- captura: docs/hoja_de_vida.png -->
+
+Muestra un PDF (pensado para una hoja de vida) que se explora con la mano. Pon tu PDF en la carpeta `documentos/` con el nombre `hoja_de_vida.pdf`; si tiene otro nombre, el modo usa el primer PDF que encuentre ahí. Esa carpeta está en `.gitignore` para que tus datos personales no se suban al repositorio.
+
+| Acción | Cómo |
+|---|---|
+| Abrir la carpeta "Documentos" | Deja el índice quieto sobre ella 1 segundo (un anillo muestra el progreso), Enter o clic |
+| Pasar de página | Deja el dedo sobre "Anterior" o "Siguiente", desliza la mano abierta hacia un lado, usa las flechas o haz clic. La hoja se voltea como en un libro |
+| Lupa | Señala solo con el índice sobre la hoja |
+| Ampliar una sección | Deja el dedo quieto sobre ella (Perfil, Experiencia, Habilidades...). Sale como tarjeta grande; sube o baja el dedo para leerla y aléjalo para cerrarla |
+| Abrir un enlace | Deja el dedo sobre un enlace del PDF (GitHub, LinkedIn, portafolio) 1,2 segundos y se abre en el navegador |
+| Volver a la carpeta | Botón "Cerrar" o Retroceso |
+
+Detalles:
+
+- Las secciones salen de las barras de título del PDF y los enlaces, de los links del propio PDF. Con otra hoja de vida funciona igual si sus títulos tienen barras de color.
+- La interfaz usa los colores del PDF de ejemplo: azul `#1F3992` y gris claro `#E9ECF1`.
+- Tiene sonidos sintetizados al abrir, pasar página y ampliar, y partículas que siguen el dedo.
+
+### 15. Triki (tic tac toe)
+
+<!-- captura: docs/triki.png -->
+
+El clásico tres en línea, que en Latinoamérica se llama triki y en inglés *tic tac toe*.
+
+| Acción | Cómo |
+|---|---|
+| Marcar una casilla | Pellizca (pulgar + índice) sobre ella, deja el dedo quieto encima 0,8 segundos o haz clic |
+| Cambiar de modo | Botones de la derecha: "Contra la PC: fácil", "Contra la PC: imposible" o "2 jugadores" (cambiar de modo borra el marcador) |
+| Reiniciar el marcador | Botón "Reiniciar marcador" |
+
+Detalles:
+
+- En "imposible" la PC juega perfecto (algoritmo minimax): lo mejor que puedes lograr es empatar.
+- En "fácil" la PC gana si puede y tapa jugadas obvias casi siempre, pero el resto lo juega al azar.
+- Al terminar una ronda, la siguiente empieza sola a los 3 segundos, y cada ronda empieza un jugador distinto.
+- Antes de marcar se ve una vista previa de tu X u O en la casilla. Al ganar, una línea dorada tacha la jugada y salen partículas.
+
 ## Estructura del proyecto
 
 | Archivo | Función |
@@ -468,6 +510,8 @@ Detalles:
 | `instrumentos_pedal.py` | Modo "Instrumentos con teclas y pedal": piano con teclado del PC y batería con el cuerpo |
 | `bateria_cuerpo.py` | Lógica de la batería con el cuerpo (muslos, pies y círculos en el aire) |
 | `pedal.py` | Lectura del pedal USB (tecla, control de juego o MIDI) y su configuración |
+| `hoja_de_vida.py` | Modo "Hoja de vida": carpeta, páginas que se voltean, lupa, tarjetas por sección y enlaces. También aporta las partículas y el "dedo quieto para pulsar" al triki |
+| `triki.py` | Modo "Triki": tablero, PC con minimax, marcador y animaciones |
 | `iniciar.bat` | Crea el entorno, instala dependencias y abre el lanzador |
 | `requirements.txt` | Dependencias de Python |
 
@@ -481,6 +525,7 @@ Archivos que se crean al usar el programa (no van en el repositorio):
 | `dibujos/` | Pintar en el aire |
 | `record_burbujas.txt` | Burbujas |
 | `pedal.json` | Instrumentos con teclas y pedal |
+| `documentos/` | La pones tú, con tu PDF, para el modo "Hoja de vida" |
 | `ultimo_error.log` | Lanzador |
 
 ## Problemas comunes
@@ -500,6 +545,63 @@ Archivos que se crean al usar el programa (no van en el repositorio):
 **Fondo mágico se ve con manchas.** Vuelve a capturar el fondo con la cámara quieta y ajusta la sensibilidad con `+` y `-`.
 
 **El pedal no responde.** Pulsa `F2` en el modo de instrumentos y písalo otra vez. Para empezar de cero, borra `pedal.json`.
+
+## Versión web
+
+La carpeta `web/` contiene una versión para navegador construida con Vite, React y TypeScript. No reemplaza ni modifica la aplicación de escritorio.
+
+### Estado de implementación
+
+La Fase 1 incluye la página de inicio, la infraestructura de cámara y detección de manos, y los modos Triki, Gestos y Pintar en el aire. La Fase 2 añade Líneas musicales, Puntos de la mano, Figuras, Piano y batería, Burbujas y Piedra, papel o tijera. Los modos de cuerpo, cara, fondo, recorte, efectos, pedal y PDF permanecen para la Fase 3.
+
+### Ejecutar en desarrollo
+
+Desde la carpeta `web/`:
+
+```bash
+npm install
+npm run dev
+```
+
+Vite muestra la dirección local, normalmente `http://localhost:5173/`. La cámara funciona en `localhost` o mediante HTTPS.
+
+Para generar el sitio estático:
+
+```bash
+npm run build
+```
+
+El resultado queda en `web/dist/`.
+
+### Desplegar en Vercel
+
+Usa esta configuración:
+
+| Opción | Valor |
+|---|---|
+| Root Directory | `web` |
+| Framework Preset | Vite |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| Install Command | `npm install` |
+
+`web/vercel.json` dirige todas las rutas a `index.html`. Esto permite abrir o recargar enlaces directos como `/triki` sin recibir un error 404.
+
+### Privacidad
+
+La cámara, MediaPipe, los dibujos y los juegos se procesan dentro del navegador. La aplicación no sube imágenes a un servidor. Los modelos de MediaPipe se descargan desde Google durante la primera carga y quedan bajo la caché del navegador.
+
+### Diferencias frente a la aplicación de escritorio
+
+- La cámara se selecciona por nombre y `deviceId`, no por un número de OpenCV.
+- Los dibujos y las fotos se descargan desde el navegador en vez de guardarse en carpetas locales.
+- Los récords, tutoriales y configuraciones se guardan en `localStorage`.
+- El audio se sintetiza con Web Audio API y necesita una primera interacción para habilitarse.
+- El pedal no puede leerse con las funciones globales de Windows. La futura versión web usará teclado, Gamepad API y Web MIDI mientras la pestaña esté activa.
+- Caras y recorte usarán modelos de MediaPipe para navegador; sus resultados pueden diferir de Haar y GrabCut.
+- La hoja de vida usará PDF.js y un PDF público de ejemplo. No se copiará el documento privado de la aplicación de escritorio.
+
+Más información técnica en [`web/README.md`](web/README.md).
 
 ## Licencia
 

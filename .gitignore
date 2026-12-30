@@ -6,3 +6,9 @@ pedal.json
 record_burbujas.txt
 ultimo_error.log
 fotos/
+documentos/
+dibujos/
+web/node_modules/
+web/dist/
+web/*.tsbuildinfo
+.vscode/

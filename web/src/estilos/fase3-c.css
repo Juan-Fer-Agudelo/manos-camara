@@ -1,0 +1,108 @@
+/* Instrumentos con teclas y pedal */
+.instr-pedal {
+  position: absolute;
+  z-index: 12;
+  top: 76px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: min(360px, 34%);
+  padding: 9px 12px;
+  color: #fff;
+  background: rgba(30, 30, 30, 0.8);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  font-size: 0.85rem;
+}
+.instr-pedal.sin-config {
+  background: rgba(0, 120, 200, 0.85);
+}
+.instr-pedal button {
+  min-height: 30px;
+  padding: 0 12px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.instr-pedal button:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+.instr-pedal small {
+  color: #ffe08a;
+}
+.instr-indicador {
+  --luz: 0;
+  position: absolute;
+  z-index: 12;
+  top: 76px;
+  right: 16px;
+  min-width: 140px;
+  padding: 10px 16px;
+  color: #fff;
+  font-weight: 800;
+  text-align: center;
+  background: rgba(40, 40, 40, 0.85);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  transform: scale(calc(1 + 0.08 * var(--luz)));
+}
+.instr-indicador.encendido {
+  background: rgba(255, 120, 60, calc(0.55 + 0.4 * var(--luz)));
+}
+.instr-indicador.piano {
+  min-width: 200px;
+}
+.instr-indicador.piano.encendido {
+  background: rgba(60, 170, 40, 0.88);
+}
+.instr-indicador .si,
+.instr-indicador.encendido .no {
+  display: none;
+}
+.instr-indicador.encendido .si {
+  display: inline;
+}
+.instr-aprendiendo {
+  position: absolute;
+  z-index: 16;
+  left: 0;
+  right: 0;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 22px 16px;
+  color: #fff;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.6);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.instr-aprendiendo strong {
+  font-size: clamp(1.4rem, 3.2vw, 2.6rem);
+}
+/* En el piano la ayuda va encima de las teclas para no tapar los nombres de las notas */
+.panel-inferior.instr-ayuda-piano {
+  bottom: calc(40% + 56px);
+}
+@media (max-width: 760px) {
+  .instr-pedal {
+    top: 128px;
+    max-width: 55%;
+    font-size: 0.75rem;
+  }
+  .instr-indicador {
+    top: 128px;
+    min-width: 0;
+    font-size: 0.8rem;
+  }
+  .instr-indicador.piano {
+    min-width: 0;
+  }
+}

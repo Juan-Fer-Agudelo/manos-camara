@@ -4,12 +4,12 @@ import { dedosLevantados, distancia } from './geometria'
 export function nombrarGesto(p: Punto[], d = dedosLevantados(p)) {
   const tam = distancia(p[0], p[9]) + 1e-6
   const [pulgar, indice, medio, anular, menique] = d
-  if (distancia(p[4], p[8]) / tam < .28 && medio && anular && menique) return 'OK'
+  if (distancia(p[4], p[8]) / tam < 0.28 && medio && anular && menique) return 'OK'
   if (!d.some(Boolean)) return 'Puño'
   if (d.every(Boolean)) return 'Mano abierta'
   if (pulgar && !d.slice(1).some(Boolean)) {
-    if (p[4].y < p[2].y - .3 * tam) return 'Pulgar arriba'
-    if (p[4].y > p[2].y + .3 * tam) return 'Pulgar abajo'
+    if (p[4].y < p[2].y - 0.3 * tam) return 'Pulgar arriba'
+    if (p[4].y > p[2].y + 0.3 * tam) return 'Pulgar abajo'
     return 'Pulgar'
   }
   if (indice && medio && !anular && !menique) return 'Victoria'
@@ -24,5 +24,5 @@ export function nombrarGesto(p: Punto[], d = dedosLevantados(p)) {
 export function moda(valores: string[]) {
   const cuentas = new Map<string, number>()
   valores.forEach((v) => cuentas.set(v, (cuentas.get(v) ?? 0) + 1))
-  return [...cuentas].sort((a,b) => b[1] - a[1])[0]?.[0] ?? ''
+  return [...cuentas].sort((a, b) => b[1] - a[1])[0]?.[0] ?? ''
 }

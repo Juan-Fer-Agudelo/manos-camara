@@ -552,7 +552,13 @@ La carpeta `web/` contiene una versión para navegador construida con Vite, Reac
 
 ### Estado de implementación
 
-La Fase 1 incluye la página de inicio, la infraestructura de cámara y detección de manos, y los modos Triki, Gestos y Pintar en el aire. La Fase 2 añade Líneas musicales, Puntos de la mano, Figuras, Piano y batería, Burbujas y Piedra, papel o tijera. Los modos de cuerpo, cara, fondo, recorte, efectos, pedal y PDF permanecen para la Fase 3.
+Los 15 modos están disponibles en la versión web:
+
+- **Fase 1:** página de inicio, cámara y detector de manos, Triki, Gestos y Pintar en el aire.
+- **Fase 2:** Líneas musicales, Puntos de la mano, Figuras, Piano y batería, Burbujas y Piedra, papel o tijera.
+- **Fase 3:** Caras y filtros, Fondo mágico, Recortar objetos, Efectos de cámara, Instrumentos con teclas y pedal (piano con el teclado del PC, batería con el cuerpo y pedal) y Hoja de vida.
+
+La hoja de vida web muestra `web/public/hoja_de_vida.pdf`, un ejemplo con datos ficticios generado por `web/scripts/crear_hoja_ejemplo.py`. Para mostrar otra hoja de vida, reemplaza ese archivo por un PDF con el mismo diseño (barras de título azules). Todo lo que esté en `web/public/` queda publicado en internet, así que revisa antes que no tenga datos que no quieras compartir.
 
 ### Ejecutar en desarrollo
 
@@ -597,9 +603,12 @@ La cámara, MediaPipe, los dibujos y los juegos se procesan dentro del navegador
 - Los dibujos y las fotos se descargan desde el navegador en vez de guardarse en carpetas locales.
 - Los récords, tutoriales y configuraciones se guardan en `localStorage`.
 - El audio se sintetiza con Web Audio API y necesita una primera interacción para habilitarse.
-- El pedal no puede leerse con las funciones globales de Windows. La futura versión web usará teclado, Gamepad API y Web MIDI mientras la pestaña esté activa.
-- Caras y recorte usarán modelos de MediaPipe para navegador; sus resultados pueden diferir de Haar y GrabCut.
-- La hoja de vida usará PDF.js y un PDF público de ejemplo. No se copiará el documento privado de la aplicación de escritorio.
+- El pedal no puede leerse con las funciones globales de Windows. La versión web lo aprende con `F2` y acepta una tecla, un control de juego (Gamepad API) o una nota MIDI (Web MIDI) mientras la pestaña esté activa. La configuración se guarda en `localStorage`.
+- Caras y filtros usa el detector de caras de MediaPipe (478 puntos) en lugar de Haar.
+- Fondo mágico usa el separador de personas de MediaPipe, así que solo el efecto Invisible necesita capturar el fondo vacío.
+- Recortar objetos dibuja un lazo libre con el pellizco y recorta con esa forma en lugar de GrabCut.
+- Efectos de cámara se dibuja con WebGL 2 en lugar de OpenCV.
+- La hoja de vida usa PDF.js y un PDF público de ejemplo. El documento privado de la aplicación de escritorio no se copia a la web.
 
 Más información técnica en [`web/README.md`](web/README.md).
 

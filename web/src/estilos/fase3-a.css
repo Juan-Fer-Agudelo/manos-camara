@@ -1,0 +1,23 @@
+/* Caras y filtros, Fondo mágico y Recortar objetos */
+.barra-fase3 > :first-child {
+  margin-left: auto;
+}
+.barra-fase3 > :last-child {
+  margin-right: auto;
+}
+.herramienta.capturar {
+  font-weight: 700;
+  background: color-mix(in srgb, var(--color) 72%, #000);
+}
+.aviso-fase3 {
+  top: 140px;
+}
+.acciones-recorte {
+  position: absolute;
+  z-index: 12;
+  top: 76px;
+  right: 12px;
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+}

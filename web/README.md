@@ -50,11 +50,22 @@ La Fase 2 añade:
 - Burbujas.
 - Piedra, papel o tijera.
 
-Los seis modos de la Fase 3 conservan por ahora su página temporal.
+La Fase 3 completa los 15 modos:
+
+- Caras y filtros.
+- Fondo mágico.
+- Recortar objetos.
+- Efectos de cámara.
+- Instrumentos con teclas y pedal.
+- Hoja de vida, con un PDF de ejemplo con datos ficticios en `public/hoja_de_vida.pdf`, generado por `scripts/crear_hoja_ejemplo.py`.
 
 ## Modelos
 
-El detector de manos se descarga desde la URL pública utilizada por la versión Python. Se intenta usar GPU y se cambia a CPU si no está disponible. La primera carga requiere internet.
+Los detectores (manos, cuerpo, cara, separador de fondo y recortador) se descargan desde las URL públicas de modelos de MediaPipe y se ejecutan en Web Workers. Se intenta usar GPU y se cambia a CPU si no está disponible. La primera carga requiere internet.
+
+## Hoja de vida
+
+Todo lo que está en `public/` queda publicado. Para mostrar otra hoja de vida, reemplaza `public/hoja_de_vida.pdf` por un PDF con el mismo diseño (barras de título azules) y revisa antes que no tenga datos que no quieras publicar.
 ## Referencias técnicas
 
 - [MediaPipe Hand Landmarker para Web](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker/web_js?hl=es-419)

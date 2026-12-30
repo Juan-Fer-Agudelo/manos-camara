@@ -1,8 +1,9 @@
 /// <reference lib="webworker" />
-import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision'
+import { HandLandmarker } from '@mediapipe/tasks-vision'
+import { cargarVision } from './cargarVision'
 
-const WASM = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.5.0/wasm'
-const MODELO = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task'
+const MODELO =
+  'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task'
 let detector: HandLandmarker | null = null
 let ocupado = false
 
@@ -17,22 +18,28 @@ async function descargarModelo() {
   while (true) {
     const { done, value } = await lector.read()
     if (done) break
-    partes.push(value); recibido += value.length
-    const porcentaje = total ? 15 + Math.round(recibido / total * 70) : 45
+    partes.push(value)
+    recibido += value.length
+    const porcentaje = total ? 15 + Math.round((recibido / total) * 70) : 45
     postMessage({ tipo: 'progreso', porcentaje, texto: 'Descargando el detector de manos' })
   }
   const datos = new Uint8Array(recibido)
   let posicion = 0
-  for (const parte of partes) { datos.set(parte, posicion); posicion += parte.length }
+  for (const parte of partes) {
+    datos.set(parte, posicion)
+    posicion += parte.length
+  }
   return datos
 }
 
 async function crearDetector(numManos: number) {
   postMessage({ tipo: 'progreso', porcentaje: 8, texto: 'Preparando MediaPipe' })
-  const vision = await FilesetResolver.forVisionTasks(WASM)
+  const vision = await cargarVision()
   const modelo = await descargarModelo()
   const opciones = (delegate: 'GPU' | 'CPU') => ({
-    baseOptions: { modelAssetBuffer: modelo, delegate }, runningMode: 'VIDEO' as const, numHands: numManos,
+    baseOptions: { modelAssetBuffer: modelo, delegate },
+    runningMode: 'VIDEO' as const,
+    numHands: numManos,
   })
   try {
     detector = await HandLandmarker.createFromOptions(vision, opciones('GPU'))
@@ -46,8 +53,11 @@ async function crearDetector(numManos: number) {
 self.onmessage = async (evento: MessageEvent) => {
   const mensaje = evento.data
   if (mensaje.tipo === 'iniciar') {
-    try { await crearDetector(mensaje.numManos ?? 2) }
-    catch (error) { postMessage({ tipo: 'error', mensaje: error instanceof Error ? error.message : String(error) }) }
+    try {
+      await crearDetector(mensaje.numManos ?? 2)
+    } catch (error) {
+      postMessage({ tipo: 'error', mensaje: error instanceof Error ? error.message : String(error) })
+    }
     return
   }
   if (mensaje.tipo === 'detectar' && detector && !ocupado) {
@@ -68,7 +78,9 @@ self.onmessage = async (evento: MessageEvent) => {
     } catch (error) {
       postMessage({ tipo: 'errorDeteccion', mensaje: error instanceof Error ? error.message : String(error) })
     } finally {
-      imagen.close(); ocupado = false; postMessage({ tipo: 'libre' })
+      imagen.close()
+      ocupado = false
+      postMessage({ tipo: 'libre' })
     }
   }
 }
